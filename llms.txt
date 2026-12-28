@@ -1,0 +1,19 @@
+# ggufinfo
+
+> Zero-dependency Python CLI (3.9+ stdlib only) that inspects local GGUF v2/v3 files and remote HTTP/Hugging Face GGUF URLs via HTTP Range requests without downloading multi-GB model weights, outputting exact metadata and practical VRAM planning estimates.
+
+## Key Capabilities
+- Pure standard-library GGUF v2/v3 binary header parser (all 13 metadata types including nested arrays, safe skipping of huge arrays, optional tensor byte accounting).
+- Remote HTTP Range reader (`206 Partial Content` verified; refuses `200 OK` full-file fallbacks). Supports `hf://owner/repo/file.gguf` shorthand and converts Hugging Face `/blob/` URLs to `/resolve/`.
+- VRAM and KV cache estimator supporting `fp16`, `bf16`, `q8_0`, and `q4_0` KV cache modes, customizable context lists (`--ctx`), GPU fit check (`--gpu-vram`), and 8 GB to 128 GB Unified hardware guidance table.
+- Output formats: ANSI/plain text table, schema-documented `--json` (`schema_version: "1.0"`), copy-paste `--md`/`--markdown`, and side-by-side multi-model comparison (`ggufinfo compare`).
+
+## Install and Run
+- `uvx ggufinfo <path-or-url>`
+- `pipx install ggufinfo`
+- `pip install ggufinfo`
+
+## Repository
+- GitHub: https://github.com/crieck2010/ggufinfo
+- License: MIT (Charles Rieck, 2026)
+- Schema docs: docs/SCHEMA.md

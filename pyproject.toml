@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ggufinfo"
+version = "0.1.0"
+description = "Zero-dependency GGUF v2/v3 inspector and VRAM planner for local files and remote HTTP/Hugging Face URLs."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Charles Rieck"}
+]
+keywords = [
+    "gguf",
+    "llm",
+    "local-llm",
+    "llama-cpp",
+    "ollama",
+    "vram",
+    "huggingface",
+    "quantization",
+    "cli",
+    "zero-dependencies",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+ggufinfo = "ggufinfo.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/crieck2010/ggufinfo"
+Repository = "https://github.com/crieck2010/ggufinfo"
+Issues = "https://github.com/crieck2010/ggufinfo/issues"
+Changelog = "https://github.com/crieck2010/ggufinfo/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
